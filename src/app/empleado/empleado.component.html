@@ -1,0 +1,45 @@
+<p>{{title}}</p>
+
+<strong>Mostrar un empleado</strong>
+<ul>
+    <li>Nombre: {{empleado.nombre}} | Edad: {{empleado.edad}}</li>
+</ul>
+
+<h3>Listar a todos los empleados</h3>
+<ul>
+  @for (emp of empleados; track emp.nombre) {
+    <li>{{ emp.nombre }} - {{ emp.campo }}</li>
+  }
+</ul>
+
+<strong>Acceder al primer empleado:</strong>
+<p>Primer empleado: {{empleados[0].nombre}} - {{empleados[0].campo}}</p>
+
+<strong>CONDICIONALES Y BUCLES</strong><br>
+<strong>Mostrar trabajadores externos si los hay, si no, los internos</strong>
+<ul>
+  @if (trabajadorExterno) {
+    <li>Trabajador externo activo</li> 
+  } @else {
+    <li>Lista de trabajadores internos.</li>
+  }
+</ul>
+
+<strong>Listar empleados con estado de contratación</strong>
+<ul>
+@for (emp of empleados; track emp.nombre) {
+  <li>
+    {{ emp.nombre }} - {{ emp.campo }}
+    @if (emp.contratado) {
+      <strong>(Contratado)</strong>
+    } @else {
+      <em>(NO contratado)</em>
+    }
+  </li>
+}
+</ul>
+
+<strong>Listar empleados con índice</strong>
+@for (item of empleados; track item.nombre; let index = $index) {
+  <p>Empleado {{ index + 1 }}: {{ item.nombre }} - {{ item.campo }}</p>
+}

@@ -1,0 +1,31 @@
+
+
+<h2>Alumnado Matriculado en DAW</h2>
+
+<div style="margin-bottom: 20px;">
+  <button (click)="mostrarCurso(1)">Ver Alumnos de 1º Curso</button>
+  <button (click)="mostrarCurso(2)">Ver Alumnos de 2º Curso</button>
+</div>
+
+<hr>
+
+@if (alumnosFiltrados.length > 0) {
+  <h3>Listado de alumnos de {{ alumnosFiltrados[0].curso }}º:</h3>
+  
+  <div class="contenedor-alumnos">
+    @for (alu of alumnosFiltrados; track alu.dni) {
+      <div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
+        <p><strong>Nombre:</strong> {{ alu.nombre }} {{ alu.apellidos }} (DNI: {{ alu.dni }})</p>
+        <p><strong>Población:</strong> {{ alu.poblacion }} | <strong>Teléfono:</strong> {{ alu.telefono }}</p>
+        <p><strong>Módulos matriculados:</strong></p>
+        <ul>
+          @for (modulo of alu.modulos; track modulo) {
+            <li>{{ modulo }}</li>
+          }
+        </ul>
+      </div>
+    }
+  </div>
+} @else {
+  <p>Selecciona un curso para ver el alumnado.</p>
+}
