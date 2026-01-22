@@ -1,11 +1,8 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-import { EmpleadoComponent } from './empleado/empleado.component';
-import { AlumnoComponent } from './alumno/alumno.component';
-
+import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, EmpleadoComponent, AlumnoComponent],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css',
 })
